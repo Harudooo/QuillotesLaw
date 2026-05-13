@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS quillotes_booking;
+
+USE quillotes_booking;
+
+CREATE TABLE IF NOT EXISTS Users (
+    UserID INT AUTO_INCREMENT PRIMARY KEY,
+    Email VARCHAR(255) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Appointments (
+    AppointmentID INT AUTO_INCREMENT PRIMARY KEY,
+    UserID INT NOT NULL,
+    FullName VARCHAR(150) NOT NULL,
+    ContactNo VARCHAR(30) NOT NULL,
+    Address VARCHAR(255) NOT NULL,
+    Purpose VARCHAR(100) NOT NULL,
+    Office VARCHAR(150) NOT NULL,
+
+    CONSTRAINT fk_appointments_user
+        FOREIGN KEY (UserID)
+        REFERENCES Users(UserID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
